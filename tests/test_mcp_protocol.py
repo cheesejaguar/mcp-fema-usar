@@ -60,14 +60,14 @@ class TestToolDiscovery:
     @pytest.mark.unit
     async def test_eager_server_has_minimum_tools(self, mcp_server):
         """Verify eager server has at least 35 tools registered."""
-        tools = await mcp_server.get_tools()
+        tools = await mcp_server.list_tools()
         assert len(tools) >= 35, f"Expected at least 35 tools, found {len(tools)}"
 
     @pytest.mark.unit
     async def test_latent_server_has_meta_tools_only(self, latent_mcp_server):
         """Verify latent server exposes only meta-tools."""
-        tools = await latent_mcp_server.get_tools()
-        assert set(tools) == {
+        tools = await latent_mcp_server.list_tools()
+        assert {tool.name for tool in tools} == {
             "usar_browse_categories",
             "usar_list_tools",
             "usar_get_tool_schema",
@@ -79,8 +79,7 @@ class TestToolDiscovery:
     @pytest.mark.unit
     async def test_command_tools_registered(self, mcp_server):
         """Verify Command Group tools are registered."""
-        tools = await mcp_server.get_tools()
-        tool_names = list(tools.keys())
+        tool_names = {tool.name for tool in await mcp_server.list_tools()}
 
         command_tools = [
             "task_force_leader_dashboard",
@@ -96,8 +95,7 @@ class TestToolDiscovery:
     @pytest.mark.unit
     async def test_search_tools_registered(self, mcp_server):
         """Verify Search Group tools are registered."""
-        tools = await mcp_server.get_tools()
-        tool_names = list(tools.keys())
+        tool_names = {tool.name for tool in await mcp_server.list_tools()}
 
         search_tools = [
             "victim_location_tracker",
@@ -113,8 +111,7 @@ class TestToolDiscovery:
     @pytest.mark.unit
     async def test_rescue_tools_registered(self, mcp_server):
         """Verify Rescue Group tools are registered."""
-        tools = await mcp_server.get_tools()
-        tool_names = list(tools.keys())
+        tool_names = {tool.name for tool in await mcp_server.list_tools()}
 
         rescue_tools = [
             "rescue_squad_operations",
@@ -130,8 +127,7 @@ class TestToolDiscovery:
     @pytest.mark.unit
     async def test_medical_tools_registered(self, mcp_server):
         """Verify Medical Group tools are registered."""
-        tools = await mcp_server.get_tools()
-        tool_names = list(tools.keys())
+        tool_names = {tool.name for tool in await mcp_server.list_tools()}
 
         medical_tools = [
             "patient_care_tracker",
