@@ -26,7 +26,7 @@ class TestFastMCPServerInitialization:
     @pytest.mark.unit
     async def test_tools_registered(self):
         """Test that the command tools are registered with the MCP server."""
-        tools = await mcp.get_tools()
+        tools = {tool.name: tool for tool in await mcp.list_tools()}
         for func in (
             task_force_leader_dashboard,
             safety_officer_monitor,
